@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">C</span><span>Contact<span class="brand-light">Hub</span></span></div>
+      <p class="side-label">MENU</p>
+      <a class="nav-link active" href="#dashboard">▦ <span>Dashboard</span></a>
+      <a class="nav-link" href="#contacts">♧ <span>All Contacts</span></a>
+      <div class="sidebar-note">
+        <div class="note-icon">✦</div>
+        <strong>Stay connected</strong>
+        <p>Keep all your important people organized in one place.</p>
+      </div>
+      <div class="sidebar-footer">Contact Management System<br><small>Frontend Demo</small></div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">OVERVIEW</p>
+          <h1>Contact Dashboard</h1>
+          <p class="subheading">Manage and organize your contacts easily.</p>
+        </div>
+        <div class="top-avatar">CM</div>
+      </header>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-icon blue">♧</div>
+          <div><p>Total Contacts</p><h2 id="totalCount">0</h2></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon green">◫</div>
+          <div><p>Categories</p><h2 id="categoryCount">0</h2></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon purple">☎</div>
+          <div><p>Phone Contacts</p><h2 id="phoneCount">0</h2></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel form-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">CONTACT DETAILS</p><h2 id="formTitle">Add New Contact</h2></div>
+            <span class="heading-symbol">＋</span>
+          </div>
+          <form id="contactForm">
+            <input type="hidden" id="editId">
+            <label for="name">Full Name <span>*</span></label>
+            <input id="name" type="text" placeholder="e.g. Sathya Kumar" required maxlength="70">
+            <label for="phone">Phone Number <span>*</span></label>
+            <input id="phone" type="tel" placeholder="e.g. 9876543210" required maxlength="20">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="Personal">Personal</option>
+              <option value="Work">Work</option>
+              <option value="Family">Family</option>
+              <option value="Other">Other</option>
+            </select>
+            <div class="form-actions">
+              <button class="btn btn-primary" id="saveButton" type="submit">＋ Add Contact</button>
+              <button class="btn btn-muted" id="cancelButton" type="button" hidden>Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel contacts-panel" id="contacts">
+          <div class="panel-heading list-heading">
+            <div><p class="eyebrow">YOUR DIRECTORY</p><h2>All Contacts <span class="count-pill" id="listCount">0</span></h2></div>
+          </div>
+          <div class="toolbar">
+            <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by name or phone..."></div>
+            <select id="filterCategory" aria-label="Filter contacts">
+              <option value="All">All Categories</option>
+              <option value="Personal">Personal</option>
+              <option value="Work">Work</option>
+              <option value="Family">Family</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>CONTACT</th><th>PHONE</th><th>CATEGORY</th><th>ACTIONS</th></tr></thead>
+              <tbody id="contactList"></tbody>
+            </table>
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon">♧</div>
+              <h3>No contacts found</h3>
+              <p>Add your first contact using the form, or change your search.</p>
+            </div>
+          </div>
+          <div class="list-footer"><span id="showingText">Showing 0 contacts</span><button class="text-button" id="clearAllButton" type="button">Clear all contacts</button></div>
+        </section>
+      </section>
+      <footer class="page-footer">© 2026 ContactHub · Contact Management System</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
